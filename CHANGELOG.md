@@ -12,4 +12,11 @@
 - `best_text_color()`:黑/白文字建议(取对比度高者);阈值语义:黑白覆盖全域,4.5 下必有可读方
 - `lighten()` / `darken()`:HSL 亮度百分比调整,±100 钳位
 - CLI:convert / contrast / text / lighten / darken,`--json` 全支持
-- 23 个单元测试;GitHub Actions 三系统 × 三 Python 版本 CI
+- 24 个单元测试;GitHub Actions 构建真实 wheel 后于三系统 × 三 Python 版本 CI
+
+### 修复
+- CLI 标准流统一 UTF-8,旧编码控制台(如英文 Windows 的 cp1252)下中文输出不再崩溃
+
+### 改进
+- CI 构建真实 wheel 并离线安装,在仓库外运行已安装冒烟与全部测试;新增 cp1252 控制台回归测试
+- sdist 包含更新日志与测试文件

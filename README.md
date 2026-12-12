@@ -78,14 +78,14 @@ lighten((255, 136, 0), 100)                     # (255, 255, 255)
 ## 测试
 
 ```bash
-python -m unittest discover -s tests -v
+PYTHONPATH=src python -m unittest discover -s tests -v
 ```
 
-23 个单元测试:七种解析形态与非法输入、hex/hsl 锚定值(#ff8800 → hsl(32,100%,50%))、HSL 往返容差、亮度锚定(白 1 / 黑 0)、对比度 21 与同色 1、黄底黑字/深蓝底白字、灰底阈值语义(4.5 必有一方可读,6 才双不达标)、明暗钳位 + CLI 端到端(convert/contrast/text/lighten/darken/JSON/错误处理)。
+24 个单元测试:七种解析形态与非法输入、hex/hsl 锚定值(#ff8800 → hsl(32,100%,50%))、HSL 往返容差、亮度锚定(白 1 / 黑 0)、对比度 21 与同色 1、黄底黑字/深蓝底白字、灰底阈值语义(4.5 必有一方可读,6 才双不达标)、明暗钳位 + CLI 端到端(convert/contrast/text/lighten/darken/JSON/错误处理、非 UTF-8 终端)。
 
 ## CI
 
-GitHub Actions:ubuntu / windows / macos × Python 3.9 / 3.11 / 3.13,共 9 组合,含冒烟测试。
+GitHub Actions 构建 wheel/sdist 后,在 ubuntu-24.04 / windows / macos × Python 3.9 / 3.11 / 3.13 的九个组合中离线安装真实 wheel,并于仓库外运行已安装冒烟与全部测试。
 
 ## License
 

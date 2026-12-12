@@ -3,8 +3,12 @@
 import contextlib
 import io
 import json
+import os
+import subprocess
 import sys
 import unittest
+
+from pathlib import Path
 
 from colortool.core.color import (best_text_color, contrast_ratio, darken,
                                   hsl_to_rgb, lighten, parse_color,
@@ -151,6 +155,21 @@ class CliTest(unittest.TestCase):
         code, _, err = self.run_cli("lighten", "#000000", "200")
         self.assertEqual(code, 1)
         self.assertIn("[-100,100]", err)
+
+
+class ConsoleEncodingTest(unittest.TestCase):
+    def test_chinese_output_under_cp1252_console(self):
+        """英文 Windows(cp1252)控制台下,中文按 UTF-8 输出且不崩溃。"""
+        env = {**os.environ, "PYTHONIOENCODING": "cp1252", "PYTHONUTF8": "0",
+               "PYTHONPATH": str(Path(__file__).resolve().parents[1] / "src")}
+
+        result = subprocess.run(
+            [sys.executable, "-m", "colortool", "convert", "nope"],
+            capture_output=True, env=env)
+        self.assertEqual(result.returncode, 1,
+                         result.stderr.decode("utf-8", "replace"))
+        self.assertIn("无法识别的颜色", result.stderr.decode("utf-8"))
+
 
 
 if __name__ == "__main__":
