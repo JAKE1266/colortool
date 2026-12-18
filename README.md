@@ -1,3 +1,5 @@
+> **已并入 [pykit](https://github.com/JAKE1266/pykit)，请使用 pykit colortool** — 本仓库保留为历史参考。
+
 # colortool
 
 零依赖的颜色换算与 WCAG 对比度命令行工具:hex/rgb/hsl 三表示互转、相对亮度与对比度(白对黑恰 21)、文字用色建议(黑/白)、明暗调整。只依赖 Python 标准库。
